@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital Departments | CareConnect</title>
+
+  <!-- Font Awesome and Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f0f7ff;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ============== ELEGANT NAVBAR REDESIGN ============== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(255, 255, 255, 0.95);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(29, 42, 77, 0.1);
+    }
+
+    .navbar.scrolled {
+      padding: 10px 50px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #1D2A4D;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      color: #13C5DD;
+      margin-right: 10px;
+      font-size: 26px;
+    }
+
+    .logo:hover {
+      color: #13C5DD;
+    }
+
+    /* Menu Links */
+    .navbar a {
+      text-decoration: none;
+      color: #1D2A4D;
+      padding: 12px 0;
+      margin: 0 15px;
+      position: relative;
+      transition: color 0.3s ease-in-out;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+    }
+
+    /* Elegant hover effect */
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #13C5DD;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    .navbar a:hover {
+      color: #13C5DD;
+    }
+
+    /* Active link */
+    .navbar a.active {
+      color: #13C5DD;
+    }
+
+    .navbar a.active::after {
+      width: 100%;
+    }
+
+    /* Menu Items */
+    .menu {
+      display: flex;
+      gap: 10px;
+    }
+
+    .menu div {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    /* Login Button */
+    .login-btn {
+      padding: 10px 28px;
+      background: transparent;
+      border: 2px solid #13C5DD;
+      border-radius: 30px;
+      color: #13C5DD;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      letter-spacing: 0.5px;
+      font-size: 15px;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: #13C5DD;
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .login-btn:hover::before {
+      width: 100%;
+    }
+
+    .login-btn:hover {
+      color: #ffffff;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #1D2A4D;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ============== USER DISPLAY STYLES ============== */
+    .user-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 20px;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: rgba(19, 197, 221, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .user-display:hover {
+      background: rgba(19, 197, 221, 0.2);
+    }
+    
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #13C5DD, #1d5c9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .user-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1D2A4D;
+      white-space: nowrap;
+    }
+    
+    .user-role {
+      font-size: 12px;
+      color: #13C5DD;
+      font-weight: 500;
+    }
+    
+    .user-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      width: 200px;
+      padding: 10px 0;
+      margin-top: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .user-display:hover .user-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1D2A4D;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    
+    .dropdown-item:hover {
+      background: #f0f7ff;
+      color: #13C5DD;
+    }
+    
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.05);
+      margin: 5px 0;
+    }
+
+    /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #000;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .modal h2 {
+      font-size: 1.5rem;
+      color: #1D2A4D;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-form label {
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #1D2A4D;
+    }
+
+    .modal-form input {
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .modal-form button {
+      padding: 12px;
+      background: #13C5DD;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .modal-form button:hover {
+      background: #1d5c9e;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(13, 30, 54, 0.8);
+    }
+
+    .hero-content {
+      position: relative;
+      width: 90%;
+      max-width: 1400px;
+      margin: 0 auto;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .departments-section {
+      padding: 60px 20px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .departments-section h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #0a1a3a;
+      margin-bottom: 10px;
+    }
+
+    .departments-section p {
+      font-size: 1.05rem;
+      color: #0a1a3a;
+      margin-bottom: 40px;
+    }
+
+    .circle-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .circle {
+      background: linear-gradient(135deg, #1d5c9e, #0a1a3a);
+      border-radius: 50%;
+      padding: 20px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(26, 58, 108, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .circle:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(26, 58, 108, 0.3);
+    }
+
+    .circle i {
+      font-size: 2.2rem;
+      color: #13C5DD;
+      margin-bottom: 10px;
+    }
+
+    .circle h2 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .circle p {
+      font-size: 0.9rem;
+      color: #e0f7fa;
+    }
+
+    /* ============== FOOTER FROM FIRST CODE ============== */
+    .footer {
+      background: #0A1529;
+      color: #FFFFFF;
+      padding: 80px 0 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/always-grey.png');
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    .footer-column h3 {
+      font-size: 22px;
+      color: #13C5DD;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 45px;
+      height: 3px;
+      background: #13C5DD;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .footer-links a:hover {
+      color: #13C5DD;
+      transform: translateX(5px);
+    }
+
+    .footer-links i {
+      font-size: 13px;
+      color: #13C5DD;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(19, 197, 221, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #13C5DD;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #13C5DD;
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      
+      .circle-container {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 14px 20px;
+      }
+      
+      .menu {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-content p {
+        font-size: 0.95rem;
+      }
+      
+      .departments-section h1 {
+        font-size: 2rem;
+      }
+      
+      .mobile-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        padding: 30px 25px;
+        transform: translateY(-150%);
+        transition: transform 0.4s ease;
+        z-index: 999;
+      }
+      
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+      
+      .mobile-menu a {
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(29, 42, 77, 0.1);
+        color: #1D2A4D;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      
+      .mobile-menu .login-btn {
+        margin-top: 25px;
+        text-align: center;
+        width: 100%;
+        padding: 12px 0;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        height: 350px;
+      }
+      
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero-content p {
+        font-size: 0.9rem;
+      }
+      
+      .departments-section h1 {
+        font-size: 1.8rem;
+      }
+      
+      .circle-container {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-heartbeat"></i>CareConnect</div>
+    <div class="menu">
+      <div><a href="Hospital.html">Home</a></div>
+      <div><a href="about.html">About Us</a></div>
+      <div><a href="Departments.html" class="active">Departments</a></div>
+      <div><a href="services.html">Services</a></div>
+      <div><a href="doctors.html">Doctors</a></div>
+      <div><a href="contact.html">Contact</a></div> 
+    </div>
+    <div id="userDisplay" class="user-display" style="display: none;">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">Username</div>
+        <div class="user-role">Patient</div>
+      </div>
+      <div class="user-dropdown">
+        <a href="#" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+        <a href="#" class="dropdown-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+        <a href="#" class="dropdown-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+        <div class="dropdown-divider"></div>
+        <a href="#" class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+    <button id="loginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="Hospital.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="Departments.html" class="active">Departments</a>
+    <a href="services.html">Services</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="contact.html">Contact</a>
+    <div id="mobileUserDisplay" class="mobile-user-display" style="display: none;">
+      <div class="user-avatar" id="mobileUserAvatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="mobileUserName">Username</div>
+        <div class="user-role">Patient</div>
+      </div>
+    </div>
+    <button id="mobileLoginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+    <button id="mobileLogoutBtn" class="login-btn" style="display: none; background: #ff6b6b; border-color: #ff6b6b;" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content animate">
+      <h1>Specialized Medical Departments</h1>
+      <p>Comprehensive care delivered by expert teams with cutting-edge technology</p>
+    </div>
+  </section>
+
+  <!-- Departments Section -->
+  <section class="departments-section">
+    <h1 class="animate">Our Departments</h1>
+    <p class="animate">We offer specialized care across a wide range of medical fields to serve our community better.</p>
+    <div class="circle-container">
+      <div class="circle animate"><i class="fas fa-heartbeat"></i><h2>Cardiology</h2><p>Heart-related care</p></div>
+      <div class="circle animate"><i class="fas fa-brain"></i><h2>Neurology</h2><p>Nervous system disorders</p></div>
+      <div class="circle animate"><i class="fas fa-bone"></i><h2>Orthopedics</h2><p>Bones and joints</p></div>
+      <div class="circle animate"><i class="fas fa-baby"></i><h2>Pediatrics</h2><p>Child health</p></div>
+      <div class="circle animate"><i class="fas fa-x-ray"></i><h2>Radiology</h2><p>Medical imaging</p></div>
+      <div class="circle animate"><i class="fas fa-allergies"></i><h2>Dermatology</h2><p>Skin treatments</p></div>
+      <div class="circle animate"><i class="fas fa-dna"></i><h2>Oncology</h2><p>Cancer care</p></div>
+      <div class="circle animate"><i class="fas fa-female"></i><h2>Gynecology</h2><p>Women's health</p></div>
+      <div class="circle animate"><i class="fas fa-pills"></i><h2>Gastroenterology</h2><p>Digestive care</p></div>
+      <div class="circle animate"><i class="fas fa-brain"></i><h2>Psychiatry</h2><p>Mental health</p></div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>CareConnect</h3>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 25px; line-height: 1.6;">
+          Providing exceptional healthcare with compassion and cutting-edge technology since 2005. Our commitment to patient-centered care makes us a leader in medical excellence.
+        </p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="Hospital.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="Departments.html"><i class="fas fa-chevron-right"></i> Departments</a></li>
+          <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="doctors.html"><i class="fas fa-chevron-right"></i> Doctors</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Diagnostics</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-text">123 Medical Drive, Health City, HC 12345</div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="contact-text">+1 (555) 123-4567<br>Emergency: +1 (555) 987-6543</div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">info@careconnecthospital.com<br>appointments@careconnect.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 CareConnect Hospital. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #13C5DD;"></i> for Exceptional Healthcare</p>
+    </div>
+  </footer>
+  <script>
+    // Redirect to index.html if not logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const userData = localStorage.getItem('loggedInUser');
+      if (!userData) {
+        window.location.href = 'index.html';
+      } else {
+        checkLogin();
+      }
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Animation on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.animate').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('active');
+      
+      // Toggle hamburger icon
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      if (mobileMenu.classList.contains('active')) {
+        menuBtn.innerHTML = '<i class="fas fa-times"></i>';
+      } else {
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+    }
+    
+    // Login modal functions
+    function openLogin() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+    
+    function closeLogin() {
+      document.getElementById('loginModal').classList.remove('active');
+    }
+    
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      // For demo purposes, we'll just create a user object
+      const firstName = email.split('@')[0];
+      const user = {
+        firstName: firstName.charAt(0).toUpperCase() + firstName.slice(1),
+        fullName: firstName.charAt(0).toUpperCase() + firstName.slice(1) + " Doe",
+        email: email,
+        role: "Patient"
+      };
+      
+      // Store user data
+      localStorage.setItem('loggedInUser', JSON.stringify(user));
+      
+      // Update UI
+      checkLogin();
+      
+      // Close modal
+      closeLogin();
+      
+      // Show welcome message
+      showNotification(`Welcome back, ${user.firstName}!`);
+    });
+    
+    // Logout function
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'index.html';
+    }
+    
+    // Check login status and update UI
+    function checkLogin() {
+      const userData = JSON.parse(localStorage.getItem('loggedInUser'));
+      const userDisplay = document.getElementById('userDisplay');
+      const loginBtn = document.getElementById('loginBtn');
+      const mobileUserDisplay = document.getElementById('mobileUserDisplay');
+      const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+      const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+      
+      if (userData) {
+        // Update desktop display
+        userDisplay.style.display = 'flex';
+        loginBtn.style.display = 'none';
+        document.getElementById('userName').textContent = userData.fullName || userData.firstName;
+        document.getElementById('userAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+        
+        // Update mobile display
+        mobileUserDisplay.style.display = 'flex';
+        mobileLoginBtn.style.display = 'none';
+        mobileLogoutBtn.style.display = 'block';
+        document.getElementById('mobileUserName').textContent = userData.fullName || userData.firstName;
+        document.getElementById('mobileUserAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+      } else {
+        // Desktop: show login button, hide user display
+        userDisplay.style.display = 'none';
+        loginBtn.style.display = 'block';
+        
+        // Mobile: show login button, hide user display
+        mobileUserDisplay.style.display = 'none';
+        mobileLoginBtn.style.display = 'block';
+        mobileLogoutBtn.style.display = 'none';
+      }
+    }
+    
+    // Show notification
+    function showNotification(message) {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = message;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #13C5DD;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 3000;
+        animation: fadeInOut 3s forwards;
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove after animation
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+    
+    // Close modal if clicked outside
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('loginModal');
+      if (e.target === modal) {
+        closeLogin();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareConnect | Our Expert Doctors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* ============== GENERAL STYLES ============== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+      color: #333333;
+      padding-top: 80px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .parent-container {
+      width: 100vw;
+      overflow-x: hidden;
+    }
+
+    /* ============== ELEGANT NAVBAR ============== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(255, 255, 255, 0.98);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(29, 42, 77, 0.08);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(29, 42, 77, 0.05);
+    }
+
+    .navbar.scrolled {
+      padding: 12px 40px;
+      box-shadow: 0 5px 20px rgba(19, 197, 221, 0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #1D2A4D;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      color: #13C5DD;
+      margin-right: 10px;
+      font-size: 26px;
+    }
+
+    .logo:hover {
+      color: #13C5DD;
+    }
+
+    /* Menu Links */
+    .navbar a {
+      text-decoration: none;
+      color: #1D2A4D;
+      padding: 12px 0;
+      margin: 0 15px;
+      position: relative;
+      transition: color 0.3s ease-in-out;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+    }
+
+    /* Elegant hover effect */
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #13C5DD;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    .navbar a:hover {
+      color: #13C5DD;
+    }
+
+    /* Active link */
+    .navbar a.active {
+      color: #13C5DD;
+    }
+
+    .navbar a.active::after {
+      width: 100%;
+    }
+
+    /* Menu Items */
+    .menu {
+      display: flex;
+      gap: 10px;
+    }
+
+    .menu div {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    /* Login Button */
+    .login-btn {
+      padding: 10px 28px;
+      background: transparent;
+      border: 2px solid #13C5DD;
+      border-radius: 30px;
+      color: #13C5DD;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      letter-spacing: 0.5px;
+      font-size: 14px;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #13C5DD, #1D2A4D);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .login-btn:hover::before {
+      width: 100%;
+    }
+
+    .login-btn:hover {
+      color: white;
+      border-color: #1D2A4D;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #1D2A4D;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* User Display */
+    .user-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 20px;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: rgba(19, 197, 221, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .user-display:hover {
+      background: rgba(19, 197, 221, 0.2);
+    }
+    
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #13C5DD, #1d5c9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .user-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1D2A4D;
+      white-space: nowrap;
+    }
+    
+    .user-role {
+      font-size: 12px;
+      color: #13C5DD;
+      font-weight: 500;
+    }
+    
+    .user-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      width: 200px;
+      padding: 10px 0;
+      margin-top: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .user-display:hover .user-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1D2A4D;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    
+    .dropdown-item:hover {
+      background: #f0f7ff;
+      color: #13C5DD;
+    }
+    
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.05);
+      margin: 5px 0;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 25px;
+      transform: translateY(-150%);
+      transition: transform 0.4s ease;
+      z-index: 999;
+    }
+    
+    .mobile-menu.active {
+      transform: translateY(0);
+    }
+    
+    .mobile-menu a {
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(29, 42, 77, 0.1);
+      color: #1D2A4D;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    
+    .mobile-menu .login-btn {
+      margin-top: 25px;
+      text-align: center;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    /* Mobile User Display */
+    .mobile-user-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* ============== DOCTORS PAGE STYLES ============== */
+    /* Header Section */
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px 30px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #13C5DD;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .main-title {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #1D2A4D;
+      position: relative;
+      display: inline-block;
+    }
+
+    .main-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #13C5DD;
+      border-radius: 2px;
+    }
+
+    .section-description {
+      font-size: 18px;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    /* Search and Filter Section */
+    .search-filter-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      position: sticky;
+      top: 80px;
+      z-index: 999;
+    }
+
+    #searchInput {
+      padding: 12px 20px;
+      border: 2px solid #13C5DD;
+      border-radius: 30px;
+      font-size: 16px;
+      width: 350px;
+      outline: none;
+      transition: all 0.3s ease;
+      background: #f8fcff;
+    }
+
+    #searchInput:focus {
+      border-color: #1D2A4D;
+      box-shadow: 0 0 15px rgba(19, 197, 221, 0.3);
+    }
+
+    #specialtyFilter {
+      padding: 12px 20px;
+      border: 2px solid #13C5DD;
+      border-radius: 30px;
+      font-size: 16px;
+      background: #f8fcff;
+      outline: none;
+      transition: all 0.3s ease;
+      width: 250px;
+    }
+
+    #specialtyFilter:focus {
+      border-color: #1D2A4D;
+      box-shadow: 0 0 15px rgba(19, 197, 221, 0.3);
+    }
+
+    /* Doctors Grid */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Doctor Item */
+    .doctor-item {
+      text-align: center;
+      padding: 30px;
+      transition: all 0.4s ease;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doctor-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #13C5DD;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .doctor-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .doctor-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .doctor-image-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 8px solid #e6f7ff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .doctor-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .doctor-item:hover .doctor-image {
+      transform: scale(1.05);
+    }
+
+    .doctor-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1D2A4D;
+      transition: color 0.3s ease;
+    }
+
+    .doctor-item:hover .doctor-name {
+      color: #13C5DD;
+    }
+
+    .doctor-specialty {
+      font-size: 18px;
+      color: #13C5DD;
+      font-weight: 600;
+      margin-bottom: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .doctor-item:hover .doctor-specialty {
+      color: #1D2A4D;
+    }
+
+    /* Social Icons - Fixed */
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+    }
+
+    .doctor-item:hover .social-icons {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e6f7ff;
+      color: #13C5DD;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background: #13C5DD;
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    /* Scroll to Top Button */
+    #scrollToTopBtn {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #13C5DD;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    #scrollToTopBtn:hover {
+      background: #1D2A4D;
+      transform: scale(1.1);
+    }
+
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 800px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: fadeIn 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #1D2A4D;
+      transition: color 0.3s ease;
+      background: #e6f7ff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close:hover {
+      color: #13C5DD;
+      background: #1D2A4D;
+    }
+
+    #modalDoctorImage {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid #13C5DD;
+      margin-bottom: 25px;
+      object-fit: cover;
+      box-shadow: 0 10px 25px rgba(19, 197, 221, 0.3);
+    }
+
+    #modalDoctorName {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #1D2A4D;
+    }
+
+    #modalDoctorSpecialty {
+      font-size: 22px;
+      color: #13C5DD;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    #modalDoctorDetails {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    /* Ratings Section */
+    .ratings {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .ratings i {
+      color: #FFD700;
+      font-size: 24px;
+    }
+
+    /* Additional Details */
+    .additional-details {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 30px;
+      background: #f8fcff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .additional-details div {
+      text-align: center;
+      flex: 1;
+    }
+
+    .additional-details div span {
+      font-size: 16px;
+      color: #555;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .additional-details div p {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1D2A4D;
+      margin: 0;
+    }
+
+    /* Contact Button */
+    .contact-btn {
+      padding: 15px 40px;
+      background: #13C5DD;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(19, 197, 221, 0.4);
+    }
+
+    .contact-btn:hover {
+      background: #1D2A4D;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(19, 197, 221, 0.6);
+    }
+
+    /* ============== UPDATED FOOTER WITH CARE_ PREFIX ============== */
+    .care_footer {
+      background: #0A1529;
+      color: #FFFFFF;
+      padding: 80px 0 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .care_footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/always-grey.png');
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .care_footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    .care_footer-column h3 {
+      font-size: 22px;
+      color: #13C5DD;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .care_footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 45px;
+      height: 3px;
+      background: #13C5DD;
+    }
+
+    .care_footer-links {
+      list-style: none;
+    }
+
+    .care_footer-links li {
+      margin-bottom: 15px;
+    }
+
+    .care_footer-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .care_footer-links a:hover {
+      color: #13C5DD;
+      transform: translateX(5px);
+    }
+
+    .care_footer-links i {
+      font-size: 13px;
+      color: #13C5DD;
+    }
+
+    .care_contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .care_contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .care_contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(19, 197, 221, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #13C5DD;
+      flex-shrink: 0;
+    }
+
+    .care_contact-text {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .care_social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .care_social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .care_social-icon:hover {
+      background: #13C5DD;
+      transform: translateY(-5px);
+    }
+
+    .care_footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ---------- 1024px (small laptops/tablets landscape) ---------- */
+    @media (max-width: 1024px) {
+      .navbar {
+        padding: 14px 20px;
+      }
+      .header-container, .doctors-grid, .search-filter-section {
+        max-width: 900px;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+      .main-title { font-size: 32px; }
+      .doctors-grid { gap: 28px; }
+      .modal-content {
+        padding: 22px 10px;
+        max-width: 92vw;
+      }
+    }
+
+    /* ---------- 768px (tablets) ---------- */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 10px 10px;
+      }
+      .menu { display: none; }
+      .mobile-menu-btn { display: block; }
+      .header-container, .search-filter-section, .doctors-grid {
+        max-width: 98vw;
+        padding: 0 3vw;
+      }
+      .header-container { padding: 35px 4vw 18px; }
+      .main-title { font-size: 22px; }
+      .section-description { font-size: 15px; }
+      .search-filter-section {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 3vw;
+        top: 67px;
+      }
+      #searchInput, #specialtyFilter { width: 100%; }
+      .doctors-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 0 3vw 30px;
+      }
+      .doctor-item { padding: 16px 4vw; }
+      .doctor-image-container { width: 140px; height: 140px; }
+      .doctor-name { font-size: 18px; }
+      .doctor-specialty { font-size: 15px; }
+      .modal-content {
+        padding: 16px 3vw;
+        max-width: 97vw;
+        box-sizing: border-box;
+      }
+      #modalDoctorImage { width: 110px; height: 110px; margin-bottom: 15px; }
+      #modalDoctorName { font-size: 20px; }
+      #modalDoctorSpecialty { font-size: 15px; }
+      #modalDoctorDetails { font-size: 14px; }
+      .ratings i { font-size: 18px; }
+      .additional-details {
+        flex-direction: column;
+        gap: 12px;
+        padding: 10px 3vw;
+        font-size: 13px;
+      }
+      .contact-btn {
+        padding: 12px 28px;
+        font-size: 16px;
+      }
+      .care_footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        padding: 0 8px;
+      }
+      .care_footer-column h3 { font-size: 17px; padding-bottom: 7px; margin-bottom: 15px; }
+      .care_footer-bottom { font-size: 12px; }
+    }
+
+    /* ---------- 523px (phablets, small tablets) ---------- */
+    @media (max-width: 523px) {
+      body { padding-top: 58px; }
+      .navbar {
+        padding: 8px 8px;
+      }
+      .logo { font-size: 19px; }
+      .logo i { font-size: 18px; margin-right: 6px; }
+      .login-btn { font-size: 11px; padding: 4px 13px; }
+      .header-container { padding: 18px 2vw 8px; }
+      .section-title { font-size: 13px; }
+      .main-title { font-size: 1.1rem; }
+      .section-description { font-size: 12px; margin-bottom: 18px; }
+      .search-filter-section { padding: 8px 3vw; top: 56px; }
+      .doctor-item { padding: 10px 1vw; }
+      .doctor-image-container { width: 80px; height: 80px; border-width: 4px; }
+      .doctor-name { font-size: 15px; }
+      .doctor-specialty { font-size: 12px; }
+      .doctors-grid { gap: 10px; }
+      #searchInput, #specialtyFilter {
+        font-size: 13px;
+        padding: 7px 10px;
+        width: 100%;
+      }
+      .modal-content {
+        padding: 7px 2vw;
+        border-radius: 10px;
+        max-width: 99vw;
+      }
+      #modalDoctorImage { width: 70px; height: 70px; }
+      #modalDoctorName { font-size: 15px; }
+      #modalDoctorSpecialty { font-size: 12px; }
+      #modalDoctorDetails { font-size: 11.5px; }
+      .ratings i { font-size: 12px; }
+      .additional-details { font-size: 11px; padding: 6px 1vw; }
+      .additional-details div p { font-size: 15px; }
+      .contact-btn { font-size: 13.5px; padding: 7px 12px; }
+      .scrollToTopBtn, #scrollToTopBtn { width: 36px; height: 36px; font-size: 14px; bottom: 12px; right: 12px; }
+      .care_footer-content { grid-template-columns: 1fr; gap: 7px; padding: 0 2px; }
+      .care_footer-column h3 { font-size: 1.02rem; }
+      .care_footer-bottom { font-size: 9.5px; padding-top: 7px; }
+    }
+
+    /* ---------- 425px (large phones) ---------- */
+    @media (max-width: 425px) {
+      body { padding-top: 44px; }
+      .navbar {
+        padding: 3px 2vw;
+      }
+      .logo { font-size: 15px; }
+      .login-btn { font-size: 10px; padding: 2px 7px; }
+      .section-title { font-size: 11px; }
+      .main-title { font-size: 1em; }
+      .header-container { padding: 10px 1vw 6px; }
+      .doctor-item { padding: 8px 1vw; }
+      .doctor-image-container { width: 60px; height: 60px; border-width: 3px;}
+      .modal-content { padding: 5px 1vw; border-radius: 8px; }
+      #modalDoctorImage { width: 45px; height: 45px; margin-bottom: 7px;}
+      #modalDoctorName { font-size: 12.5px; }
+      #modalDoctorSpecialty { font-size: 10px; }
+      #modalDoctorDetails { font-size: 10px; margin-bottom: 9px;}
+      .additional-details { font-size: 9px; gap: 6px;}
+      .additional-details div p { font-size: 12px;}
+      .contact-btn { font-size: 10px; padding: 6px 8px;}
+    }
+
+    /* ---------- 375px (iPhone/Small Android) ---------- */
+    @media (max-width: 375px) {
+      body { padding-top: 37px; }
+      .navbar { padding: 2px 2px;}
+      .logo { font-size: 11px; }
+      .logo i { font-size: 11px; margin-right: 3px; }
+      .login-btn { font-size: 8px; padding: 1px 4px;}
+      .main-title { font-size: .8em;}
+      .section-title { font-size: 9.5px;}
+      .doctor-item { padding: 6px .5vw;}
+      .doctor-image-container { width: 40px; height: 40px; border-width: 2px;}
+      #modalDoctorImage { width: 28px; height: 28px;}
+      #modalDoctorName { font-size: 10.5px;}
+      #modalDoctorSpecialty, #modalDoctorDetails { font-size: 9px;}
+      .additional-details { font-size: 8px;}
+      .contact-btn { font-size: 8.5px; padding: 4px 7px;}
+      .care_footer-content { gap: 5px;}
+      .care_footer-bottom { font-size: 7.5px;}
+    }
+
+    /* ---------- 320px (smallest phones) ---------- */
+    @media (max-width: 320px) {
+      .navbar { padding: 1px 1px; }
+      .logo { font-size: 8.7px;}
+      .logo i { font-size: 7.5px;}
+      .login-btn { font-size: 6.5px; padding: .7px 3px;}
+      .main-title { font-size: .65em;}
+      .section-title { font-size: 7.3px;}
+      .header-container { padding: 4px 0;}
+      .doctor-item { padding: 2px 0;}
+      .doctor-image-container { width: 28px; height: 28px; border-width: 1.5px; }
+      #modalDoctorImage { width: 15px; height: 15px;}
+      #modalDoctorName, #modalDoctorSpecialty, #modalDoctorDetails { font-size: 7px;}
+      .additional-details, .additional-details div p { font-size: 6.5px;}
+      .contact-btn { font-size: 6.2px; padding: 2px 4px;}
+      .care_footer-column h3 { font-size: .7rem;}
+      .care_footer-bottom { font-size: 6px; }
+    }
+
+    /* Hide hover transition on touch devices for performance */
+    @media (hover: none) and (pointer: coarse) {
+      .doctor-item:hover, .doctor-item:hover .doctor-image, .doctor-item:hover .doctor-name, .doctor-item:hover .doctor-specialty, .doctor-item:hover .social-icons,
+      .social-icons a:hover, .care_social-icon:hover {
+        transform: none !important;
+        color: inherit !important;
+        background: inherit !important;
+        opacity: 1 !important;
+      }
+      .doctor-item::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Parent Div -->
+<div class="parent-container">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-heartbeat"></i>CareConnect</div>
+    <div class="menu">
+      <div><a href="Hospital.html">Home</a></div>
+      <div><a href="about.html">About Us</a></div>
+      <div><a href="Departments.html">Departments</a></div>
+      <div><a href="services.html">Services</a></div>
+      <div><a href="doctors.html" class="active">Doctors</a></div>
+      <div><a href="contact.html">Contact</a></div> 
+    </div>
+    <div id="userDisplay" class="user-display" style="display: none;">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">Username</div>
+        <div class="user-role">Patient</div>
+      </div>
+      <div class="user-dropdown">
+        <a href="#" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+        <a href="#" class="dropdown-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+        <a href="#" class="dropdown-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+        <div class="dropdown-divider"></div>
+        <a href="#" class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+    <button id="loginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="Hospital.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="Departments.html">Departments</a>
+    <a href="services.html">Services</a>
+    <a href="doctors.html" class="active">Doctors</a>
+    <a href="contact.html">Contact</a>
+    <div id="mobileUserDisplay" class="mobile-user-display" style="display: none;">
+      <div class="user-avatar" id="mobileUserAvatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="mobileUserName">Username</div>
+        <div class="user-role">Patient</div>
+      </div>
+    </div>
+    <button id="mobileLoginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+    <button id="mobileLogoutBtn" class="login-btn" style="display: none; background: #ff6b6b; border-color: #ff6b6b;" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Doctors Page Content -->
+  <div class="header-container">
+    <div class="section-title">MEET OUR SPECIALISTS</div>
+    <h1 class="main-title">Our Expert Doctors</h1>
+    <p class="section-description">
+      Our team of highly skilled medical professionals brings years of experience and expertise to provide you with the best possible care. 
+      Each doctor is dedicated to excellence in their field and committed to your health and well-being.
+    </p>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="search-filter-section">
+    <input type="text" id="searchInput" placeholder="Search by name or specialty..." oninput="filterDoctors()">
+    <select id="specialtyFilter" onchange="filterDoctors()">
+      <option value="">All Specialties</option>
+      <option value="Plastic Surgeon">Plastic Surgeon</option>
+      <option value="Cardiologist">Cardiologist</option>
+      <option value="Neurologist">Neurologist</option>
+      <option value="Dermatologist">Dermatologist</option>
+      <option value="Orthopedic Surgeon">Orthopedic Surgeon</option>
+      <option value="Pediatrician">Pediatrician</option>
+      <option value="Gynecologist">Gynecologist</option>
+      <option value="Ophthalmologist">Ophthalmologist</option>
+    </select>
+  </div>
+
+  <!-- Doctors Grid -->
+  <div class="doctors-grid" id="doctorsGrid">
+    <!-- Doctor items will be dynamically populated here -->
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTopBtn" title="Go to top">↑</button>
+
+  <!-- Doctor Details Modal -->
+  <div id="doctorModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalDoctorImage" src="" alt="Doctor Image">
+      <div id="modalDoctorName"></div>
+      <div id="modalDoctorSpecialty"></div>
+      <div id="modalDoctorDetails"></div>
+
+      <!-- Ratings Section -->
+      <div class="ratings">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+      </div>
+
+      <!-- Additional Details -->
+      <div class="additional-details">
+        <div>
+          <span>Experience</span>
+          <p>15+ Years</p>
+        </div>
+        <div>
+          <span>Patients</span>
+          <p>5000+</p>
+        </div>
+        <div>
+          <span>Reviews</span>
+          <p>1200+</p>
+        </div>
+      </div>
+
+      <button onclick="location.href='services.html'" class="contact-btn">Book Appointment</button>
+    </div>
+  </div>
+  
+  <!-- Updated Footer with care_ prefix -->
+  <footer class="care_footer">
+    <div class="care_footer-content">
+      <div class="care_footer-column">
+        <h3>CareConnect</h3>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 25px; line-height: 1.6;">
+          Providing exceptional healthcare with compassion and cutting-edge technology since 2005. Our commitment to patient-centered care makes us a leader in medical excellence.
+        </p>
+        <div class="care_social-icons">
+          <a href="#" class="care_social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="care_social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="care_social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="care_social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="care_footer-column">
+        <h3>Quick Links</h3>
+        <ul class="care_footer-links">
+          <li><a href="Hospital.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="Departments.html"><i class="fas fa-chevron-right"></i> Departments</a></li>
+          <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="doctors.html"><i class="fas fa-chevron-right"></i> Doctors</a></li>
+        </ul>
+      </div>
+      
+      <div class="care_footer-column">
+        <h3>Our Services</h3>
+        <ul class="care_footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Diagnostics</a></li>
+        </ul>
+      </div>
+      
+      <div class="care_footer-column">
+        <h3>Contact Us</h3>
+        <div class="care_contact-info">
+          <div class="care_contact-item">
+            <div class="care_contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="care_contact-text">123 Medical Drive, Health City, HC 12345</div>
+          </div>
+          
+          <div class="care_contact-item">
+            <div class="care_contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="care_contact-text">+1 (555) 123-4567<br>Emergency: +1 (555) 987-6543</div>
+          </div>
+          
+          <div class="care_contact-item">
+            <div class="care_contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="care_contact-text">info@careconnecthospital.com<br>appointments@careconnect.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="care_footer-bottom">
+      <p>&copy; 2023 CareConnect Hospital. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #13C5DD;"></i> for Exceptional Healthcare</p>
+    </div>
+  </footer>
+</div> <!-- End of Parent Div -->
+
+<script>
+  // Redirect to index.html if not logged in
+  document.addEventListener('DOMContentLoaded', function() {
+    const userData = localStorage.getItem('loggedInUser');
+    if (!userData) {
+      window.location.href = 'index.html';
+    } else {
+      checkLogin();
+    }
+  });
+  
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Login function
+  function openLogin() {
+    // For demo purposes
+    const email = prompt("Enter your email:");
+    const password = prompt("Enter your password:");
+    if (email && password) {
+      const firstName = email.split('@')[0];
+      const user = {
+        firstName: firstName.charAt(0).toUpperCase() + firstName.slice(1),
+        fullName: firstName.charAt(0).toUpperCase() + firstName.slice(1) + " Doe",
+        email: email,
+        role: "Patient"
+      };
+      localStorage.setItem('loggedInUser', JSON.stringify(user));
+      checkLogin();
+      alert(`Welcome, ${user.firstName}!`);
+    }
+  }
+  
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.classList.toggle('active');
+    
+    // Toggle hamburger icon
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    if (mobileMenu.classList.contains('active')) {
+      menuBtn.innerHTML = '<i class="fas fa-times"></i>';
+    } else {
+      menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    }
+  }
+
+  // Logout function
+  function logout() {
+    localStorage.removeItem('loggedInUser');
+    window.location.href = 'index.html';
+  }
+
+  // Check login status and update UI
+  function checkLogin() {
+    const userData = JSON.parse(localStorage.getItem('loggedInUser'));
+    const userDisplay = document.getElementById('userDisplay');
+    const loginBtn = document.getElementById('loginBtn');
+    const mobileUserDisplay = document.getElementById('mobileUserDisplay');
+    const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+    const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+
+    if (userData) {
+      // Update desktop display
+      userDisplay.style.display = 'flex';
+      loginBtn.style.display = 'none';
+      document.getElementById('userName').textContent = userData.fullName || userData.firstName;
+      document.getElementById('userAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+
+      // Update mobile display
+      mobileUserDisplay.style.display = 'flex';
+      mobileLoginBtn.style.display = 'none';
+      mobileLogoutBtn.style.display = 'block';
+      document.getElementById('mobileUserName').textContent = userData.fullName || userData.firstName;
+      document.getElementById('mobileUserAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+    } else {
+      // Desktop: show login button, hide user display
+      userDisplay.style.display = 'none';
+      loginBtn.style.display = 'block';
+
+      // Mobile: show login button, hide user display
+      mobileUserDisplay.style.display = 'none';
+      mobileLoginBtn.style.display = 'block';
+      mobileLogoutBtn.style.display = 'none';
+    }
+  }
+
+  // Doctor data with local image paths
+  const doctors = [
+    {
+      name: "Dr. Caroline Grant",
+      specialty: "Plastic Surgeon",
+      image: "doc1.jpg",
+      details: "Dr. Caroline Grant is a renowned plastic surgeon specializing in cosmetic and reconstructive procedures with over 15 years of experience. She's known for her attention to detail and natural-looking results."
+    },
+    {
+      name: "Dr. Maria Angel",
+      specialty: "Gynecologist",
+      image: "doc2.jpg",
+      details: "Dr. Maria Angel is an experienced gynecologist providing comprehensive women's health care. She focuses on preventive care and patient education to empower women to make informed health decisions."
+    },
+    {
+      name: "Dr. Sophia Roberts",
+      specialty: "Ophthalmologist",
+      image: "doc3.jpg",
+      details: "Dr. Sophia Roberts is an expert ophthalmologist known for her work in cataract and LASIK surgeries. She has performed over 5,000 successful eye surgeries throughout her career."
+    },
+    {
+      name: "Dr. Nathan Mullins",
+      specialty: "Cardiologist",
+      image: "doc4.jpg",
+      details: "Dr. Nathan Mullins is a leading cardiologist specializing in heart health, diagnostics, and interventions. He has published numerous research papers on cardiovascular disease prevention."
+    },
+    {
+      name: "Dr. Michael Brown",
+      specialty: "Neurologist",
+      image: "doc5.jpg",
+      details: "Dr. Michael Brown treats disorders of the brain and nervous system, including epilepsy and stroke. He is known for his innovative approaches to neurological rehabilitation."
+    },
+    {
+      name: "Dr. James Wilson",
+      specialty: "Dermatologist",
+      image: "doc6.jpg",
+      details: "Dr. James Wilson is a dermatologist focused on skin health, acne treatment, and skin cancer prevention. He has developed several novel treatments for chronic skin conditions."
+    },
+    {
+      name: "Dr. Emily Davis",
+      specialty: "Orthopedic Surgeon",
+      image: "doc7.jpg",
+      details: "Dr. Emily Davis is a skilled orthopedic surgeon specializing in joint replacement and sports injuries. She serves as a consultant for several professional sports teams."
+    },
+    {
+      name: "Dr. Henry Powell",
+      specialty: "Pediatrician",
+      image: "doc8.jpg",
+      details: "Dr. Henry Powell is a dedicated pediatrician providing care to infants, children, and adolescents. He has a special interest in childhood nutrition and development."
+    },
+    {
+      name: "Dr. Olivia Moore",
+      specialty: "Gastroenterologist",
+      image: "doc9.jpg",
+      details: "Dr. Olivia Moore is a gastroenterologist with expertise in digestive disorders and endoscopic procedures. She leads the hospital's digestive health research program."
+    }
+  ];
+
+  // Function to display doctors
+  function displayDoctors(doctorsToShow) {
+    const doctorsGrid = document.getElementById('doctorsGrid');
+    doctorsGrid.innerHTML = '';
+    
+    doctorsToShow.forEach(doctor => {
+      const doctorItem = document.createElement('div');
+      doctorItem.className = 'doctor-item';
+      doctorItem.innerHTML = `
+        <div class="doctor-image-container">
+          <img src="${doctor.image}" class="doctor-image" alt="${doctor.name}">
+        </div>
+        <div class="doctor-name">${doctor.name}</div>
+        <div class="doctor-specialty">${doctor.specialty}</div>
+        <div class="social-icons">
+          <a href="#" aria-label="Website"><i class="fas fa-globe"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      `;
+      doctorItem.addEventListener('click', () => openModal(doctor));
+      doctorsGrid.appendChild(doctorItem);
+    });
+  }
+
+  // Function to filter doctors
+  function filterDoctors() {
+    const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+    const specialtyFilter = document.getElementById('specialtyFilter').value;
+    
+    const filteredDoctors = doctors.filter(doctor => {
+      const matchesSearch = doctor.name.toLowerCase().includes(searchQuery) || 
+                           doctor.specialty.toLowerCase().includes(searchQuery);
+      const matchesSpecialty = specialtyFilter ? doctor.specialty === specialtyFilter : true;
+      return matchesSearch && matchesSpecialty;
+    });
+    
+    displayDoctors(filteredDoctors);
+  }
+
+  // Function to open modal with doctor details
+  function openModal(doctor) {
+    document.getElementById('modalDoctorImage').src = doctor.image;
+    document.getElementById('modalDoctorName').textContent = doctor.name;
+    document.getElementById('modalDoctorSpecialty').textContent = doctor.specialty;
+    document.getElementById('modalDoctorDetails').textContent = doctor.details;
+    document.getElementById('doctorModal').style.display = 'flex';
+  }
+
+  // Function to close modal
+  function closeModal() {
+    document.getElementById('doctorModal').style.display = 'none';
+  }
+
+  // Scroll to top button
+  const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+  window.onscroll = () => {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+      scrollToTopBtn.style.display = 'block';
+    } else {
+      scrollToTopBtn.style.display = 'none';
+    }
+  };
+  
+  scrollToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Close modal when clicking outside of it
+  window.addEventListener('click', (event) => {
+    const modal = document.getElementById('doctorModal');
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  // Initial display of doctors
+  displayDoctors(doctors);
+
+  // Check login on page load
+  checkLogin();
+</script>
+</body>
+</html>

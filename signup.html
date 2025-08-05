@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Signup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Signup</h2>
+    <form onsubmit="return validateSignupForm(event)">
+      <input type="text" id="signup-name" placeholder="Enter Username" required />
+      <input type="email" id="signup-username" placeholder="Enter Email" required />
+      <input type="password" id="signup-password" placeholder="Enter Password" required />
+      <button type="submit">Signup</button>
+      <p>Already have an account? <a href="index.html">Login</a></p>
+    </form>
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <p id="modal-message"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    function validateSignupForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-username').value.trim();
+      const password = document.getElementById('signup-password').value;
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      if (users.find(u => u.email === email)) {
+        showModal("User already exists!");
+        return false;
+      }
+
+      users.push({ name, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Signup successful! Please login.");
+      window.location.href = "index.html";
+      return false;
+    }
+
+    function showModal(message) {
+      document.getElementById("modal-message").textContent = message;
+      document.getElementById("modal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    if (localStorage.getItem("loggedInUser")) {
+      window.location.href = "Hospital.html";
+    }
+  </script>
+</body>
+</html>

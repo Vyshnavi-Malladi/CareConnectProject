@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - CareConnect | Advanced Medical Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* ============== GLOBAL STYLES FROM FIRST CODE ============== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #FFFFFF;
+      color: #333333;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .parent-container {
+      width: 100vw;
+      overflow-x: hidden;
+    }
+
+    /* ============== ELEGANT NAVBAR ============== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(255, 255, 255, 0.98);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(29, 42, 77, 0.08);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(29, 42, 77, 0.05);
+    }
+
+    .navbar.scrolled {
+      padding: 12px 40px;
+      box-shadow: 0 5px 20px rgba(19, 197, 221, 0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #1D2A4D;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      color: #13C5DD;
+      margin-right: 10px;
+      font-size: 26px;
+    }
+
+    .logo:hover {
+      color: #13C5DD;
+    }
+
+    /* Menu Links */
+    .navbar a {
+      text-decoration: none;
+      color: #1D2A4D;
+      padding: 12px 0;
+      margin: 0 15px;
+      position: relative;
+      transition: color 0.3s ease-in-out;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+    }
+
+    /* Elegant hover effect */
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #13C5DD;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    .navbar a:hover {
+      color: #13C5DD;
+    }
+
+    /* Active link */
+    .navbar a.active {
+      color: #13C5DD;
+    }
+
+    .navbar a.active::after {
+      width: 100%;
+    }
+
+    /* Menu Items */
+    .menu {
+      display: flex;
+      gap: 10px;
+    }
+
+    .menu div {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    /* Login Button */
+    .login-btn {
+      padding: 10px 28px;
+      background: transparent;
+      border: 2px solid #13C5DD;
+      border-radius: 30px;
+      color: #13C5DD;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      letter-spacing: 0.5px;
+      font-size: 14px;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #13C5DD, #1D2A4D);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .login-btn:hover::before {
+      width: 100%;
+    }
+
+    .login-btn:hover {
+      color: white;
+      border-color: #1D2A4D;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #1D2A4D;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 25px;
+      transform: translateY(-150%);
+      transition: transform 0.4s ease;
+      z-index: 999;
+    }
+    
+    .mobile-menu.active {
+      transform: translateY(0);
+    }
+    
+    .mobile-menu a {
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(29, 42, 77, 0.1);
+      color: #1D2A4D;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    
+    .mobile-menu .login-btn {
+      margin-top: 25px;
+      text-align: center;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    /* ============== USER DISPLAY STYLES ============== */
+    .user-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 20px;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: rgba(19, 197, 221, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .user-display:hover {
+      background: rgba(19, 197, 221, 0.2);
+    }
+    
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #13C5DD, #1d5c9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .user-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1D2A4D;
+      white-space: nowrap;
+    }
+    
+    .user-role {
+      font-size: 12px;
+      color: #13C5DD;
+      font-weight: 500;
+    }
+    
+    .user-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      width: 200px;
+      padding: 10px 0;
+      margin-top: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .user-display:hover .user-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-item {
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1D2A4D;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    
+    .dropdown-item:hover {
+      background: #f0f7ff;
+      color: #13C5DD;
+    }
+    
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.05);
+      margin: 5px 0;
+    }
+
+    /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: slideIn 0.3s ease-in-out;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #1D2A4D;
+    }
+
+    .close:hover {
+      color: #13C5DD;
+    }
+
+    /* ============== SERVICES PAGE SPECIFIC STYLES ============== */
+    .serv-parent {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 80px;
+      background: #e0f7fa;
+      min-height: 100vh;
+    }
+
+    .main-heading {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1D2A4D;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .main-subtext {
+      font-size: 16px;
+      color: #4a5568;
+      max-width: 800px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .booking-card {
+      background: white;
+      border-radius: 15px;
+      padding: 35px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 12px 35px rgba(29, 42, 77, 0.08);
+      border-top: 4px solid #13C5DD;
+      text-align: center;
+    }
+
+    .booking-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1D2A4D;
+    }
+
+    .booking-subtitle {
+      font-size: 14px;
+      color: #666;
+      margin: 10px 0 20px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .input-field {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #f9fbff;
+      transition: 0.3s ease-in-out;
+    }
+
+    .input-field:focus {
+      border: 1px solid #13C5DD;
+      outline: none;
+      box-shadow: 0px 2px 10px rgba(19, 197, 221, 0.2);
+    }
+
+    .book-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #13C5DD, #1D2A4D);
+      color: white;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .book-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #1D2A4D, #13C5DD);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .book-btn:hover::before {
+      width: 100%;
+    }
+
+    .book-btn:hover {
+      box-shadow: 0 12px 35px rgba(29, 42, 77, 0.4);
+    }
+
+    /* Services Section */
+    .services-section {
+      margin-top: 50px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .services-heading {
+      font-size: 30px;
+      font-weight: bold;
+      color: #1D2A4D;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      width: 90%;
+      max-width: 1200px;
+    }
+
+    .service-box {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      width: 280px;
+      text-align: center;
+      color: #1D2A4D;
+      transition: 0.3s ease-in-out;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid #13C5DD;
+    }
+
+    .service-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(19, 197, 221, 0.15);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: #13C5DD;
+      transition: 0.3s ease;
+    }
+
+    .service-box:hover .service-icon {
+      transform: scale(1.1);
+    }
+
+    .service-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      opacity: 0.9;
+      line-height: 1.5;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out;
+      max-height: 50px;
+    }
+
+    .read-more {
+      margin-top: 15px;
+      background: #13C5DD;
+      border: none;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .read-more::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: #1D2A4D;
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .read-more:hover::before {
+      width: 100%;
+    }
+
+    .extra-content {
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0;
+      max-height: 0;
+      transition: opacity 0.3s ease, max-height 0.4s ease-in-out;
+    }
+
+    .expanded .service-desc {
+      max-height: 200px;
+    }
+
+    .expanded .extra-content {
+      opacity: 1;
+      max-height: 100px;
+    }
+
+    /* Room Availability Section */
+    .room_section {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      margin-top: 50px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .room_heading {
+      font-size: 30px;
+      font-weight: bold;
+      color: #1D2A4D;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .room_subheading {
+      font-size: 18px;
+      color: #4a5568;
+      margin-bottom: 20px;
+      opacity: 0.9;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .room_status {
+      display: flex;
+      justify-content: space-around;
+      background: #f0f7ff;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .room_status div {
+      color: #1D2A4D;
+    }
+
+    .room_filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .filter_btn {
+      padding: 10px 20px;
+      background: #13C5DD;
+      color: white;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .filter_btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: #1D2A4D;
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .filter_btn:hover::before {
+      width: 100%;
+    }
+
+    .room_search {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .room_search input {
+      padding: 10px 15px;
+      border: 2px solid #13C5DD;
+      border-radius: 25px;
+      font-size: 14px;
+      width: 250px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .room_search input:focus {
+      border-color: #1D2A4D;
+      box-shadow: 0 0 10px rgba(29, 42, 77, 0.2);
+    }
+
+    .room_grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      justify-content: center;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .room_box {
+      width: 100%;
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding: 10px;
+    }
+
+    .room_box.available {
+      background: #13C5DD;
+    }
+
+    .room_box.occupied {
+      background: #1D2A4D;
+    }
+
+    .room_box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .book_btn {
+      background: white;
+      color: #1D2A4D;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+      margin-top: 10px;
+    }
+
+    .book_btn:hover {
+      background: #13C5DD;
+      color: white;
+      border:2px solid white;
+    }
+    
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: slideIn 0.3s ease-in-out;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #1D2A4D;
+    }
+
+    .close:hover {
+      color: #13C5DD;
+    }
+
+    /* Appointment Confirmation Modal */
+    .confirmation-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .confirmation-icon {
+      font-size: 40px;
+      color: #13C5DD;
+      margin-right: 15px;
+    }
+
+    .confirmation-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1D2A4D;
+    }
+
+    .confirmation-details {
+      text-align: left;
+      padding: 20px;
+      background: #f0f7ff;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      display: flex;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .detail-label {
+      font-weight: bold;
+      color: #1D2A4D;
+      min-width: 120px;
+    }
+
+    .detail-value {
+      color: #333;
+      flex: 1;
+    }
+
+    .appointment-id {
+      font-size: 18px;
+      color: #1D2A4D;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .confirmation-message {
+      color: #4a5568;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .confirmation-btn {
+      padding: 12px 30px;
+      background: #13C5DD;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .confirmation-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: #1D2A4D;
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .confirmation-btn:hover::before {
+      width: 100%;
+    }
+
+   /* ============== FOOTER FROM FIRST CODE ============== */
+   .footer {
+      background: #0A1529;
+      color: #FFFFFF;
+      padding: 80px 0 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/always-grey.png');
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    .footer-column h3 {
+      font-size: 22px;
+      color: #13C5DD;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 45px;
+      height: 3px;
+      background: #13C5DD;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 15px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .footer-links a:hover {
+      color: #13C5DD;
+      transform: translateX(5px);
+    }
+
+    .footer-links i {
+      font-size: 13px;
+      color: #13C5DD;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(19, 197, 221, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #13C5DD;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #FFFFFF;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: #13C5DD;
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .serv-parent {
+        padding-top: 100px;
+      }
+      
+      .booking-card {
+        width: 90%;
+        padding: 25px;
+      }
+      
+      .form-group {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .menu {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .serv-parent {
+        padding-top: 90px;
+      }
+      
+      .room_status {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-heading {
+        font-size: 28px;
+      }
+      
+      .room_heading {
+        font-size: 24px;
+      }
+      
+      .services-heading {
+        font-size: 26px;
+      }
+      
+      .service-box {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .room_grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Parent Container -->
+  <div class="parent-container">
+
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="logo"><i class="fas fa-heartbeat"></i>CareConnect</div>
+      <div class="menu">
+        <div><a href="Hospital.html">Home</a></div>
+        <div><a href="about.html">About Us</a></div>
+        <div><a href="Departments.html">Departments</a></div>
+        <div><a href="services.html" class="active">Services</a></div>
+        <div><a href="doctors.html">Doctors</a></div>
+        <div><a href="contact.html">Contact</a></div> 
+      </div>
+      <div id="userDisplay" class="user-display" style="display: none;">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Username</div>
+          <div class="user-role">Patient</div>
+        </div>
+        <div class="user-dropdown">
+          <a href="#" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+          <a href="#" class="dropdown-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+          <a href="#" class="dropdown-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+      <button id="loginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="Hospital.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="Departments.html">Departments</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="contact.html">Contact</a>
+      <div id="mobileUserDisplay" class="mobile-user-display" style="display: none;">
+        <div class="user-avatar" id="mobileUserAvatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="mobileUserName">Username</div>
+          <div class="user-role">Patient</div>
+        </div>
+      </div>
+      <button id="mobileLoginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+      <button id="mobileLogoutBtn" class="login-btn" style="display: none; background: #ff6b6b; border-color: #ff6b6b;" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Services Page Content -->
+    <div class="serv-parent">
+      <!-- Appointment Booking Section -->
+      <h1 class="main-heading">Providing the Best Healthcare Services</h1>
+      <p class="main-subtext">
+        We believe in making quality healthcare accessible to everyone. Our team of expert doctors and specialists 
+        is dedicated to providing the best medical care with compassion and excellence.
+      </p>
+
+      <div class="container">
+        <div class="booking-card">
+          <div class="booking-title">Book An Appointment</div>
+          <p class="booking-subtitle">
+            Contact our friendly reception staff for any medical inquiries or urgent calls. 
+            Our doctors are here to assist you.
+          </p>
+          <form id="appointmentForm">
+            <div class="form-group">
+              <select class="input-field" id="clinic" required>
+                <option value="" disabled selected>Choose Clinic</option>
+                <option value="cardiology">Cardiology Clinic</option>
+                <option value="neurology">Neurology Clinic</option>
+                <option value="orthopedics">Orthopedics Clinic</option>
+                <option value="pediatrics">Pediatrics Clinic</option>
+              </select>
+              <select class="input-field" id="doctor" required>
+                <option value="" disabled selected>Choose Doctor</option>
+                <option value="dr_roberts">Dr. Sophia Roberts (Cardiologist)</option>
+                <option value="dr_brown">Dr. Michael Brown (Neurologist)</option>
+                <option value="dr_wilson">Dr. James Wilson (Orthopedic Surgeon)</option>
+                <option value="dr_moore">Dr. Olivia Moore (Pediatrician)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="text" class="input-field" id="name" placeholder="Name" required>
+              <input type="email" class="input-field" id="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" class="input-field" id="phone" placeholder="Phone" required>
+              <input type="date" class="input-field" id="date" required>
+            </div>
+            <button type="submit" class="book-btn">Book Appointment →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <div class="services-section">
+        <div class="services-heading">Our Medical Services</div>
+        <div class="services-container">
+          <div class="service-box">
+            <div class="service-icon"><i class="fas fa-user-md"></i></div>
+            <div class="service-title">Expert Doctors</div>
+            <div class="service-desc">
+              Highly skilled professionals offering top-quality medical care.
+              <div class="extra-content">
+                Our doctors specialize in various fields including cardiology, neurology, and orthopedics.
+              </div>
+            </div>
+            <button class="read-more">Read More</button>
+          </div>
+
+          <div class="service-box">
+            <div class="service-icon"><i class="fas fa-hospital-alt"></i></div>
+            <div class="service-title">Emergency Care</div>
+            <div class="service-desc">
+              24/7 emergency services ensuring immediate medical attention.
+              <div class="extra-content">
+                Fully equipped ICU, trauma units, and expert paramedics ready for any crisis.
+              </div>
+            </div>
+            <button class="read-more">Read More</button>
+          </div>
+
+          <div class="service-box">
+            <div class="service-icon"><i class="fas fa-vials"></i></div>
+            <div class="service-title">Advanced Diagnostics</div>
+            <div class="service-desc">
+              State-of-the-art diagnostic technology for accurate treatment.
+              <div class="extra-content">
+                MRI, CT scans, blood tests, and genetic testing for precise medical evaluation.
+              </div>
+            </div>
+            <button class="read-more">Read More</button>
+          </div>
+
+          <div class="service-box">
+            <div class="service-icon"><i class="fas fa-pills"></i></div>
+            <div class="service-title">Pharmacy Services</div>
+            <div class="service-desc">
+              Fully stocked pharmacy providing prescribed medications.
+              <div class="extra-content">
+                Available 24/7 with professional pharmacists ready to assist you.
+              </div>
+            </div>
+            <button class="read-more">Read More</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room Availability Section -->
+      <div class="room_section">
+        <div class="room_heading">Hospital Room Availability</div>
+        <div class="room_subheading">Check the availability of patient rooms and book them instantly.</div>
+        
+        <div class="room_status">
+          <div>Total Rooms: <span id="totalRooms">20</span></div>
+          <div>Available: <span id="availableRooms">0</span></div>
+          <div>Occupied: <span id="occupiedRooms">0</span></div>
+        </div>
+
+        <div class="room_search">
+          <input type="text" id="searchRoom" placeholder="Search by room number..." oninput="searchRooms()">
+        </div>
+
+        <div class="room_filter">
+          <div class="filter_btn" onclick="filterRooms('all')">All</div>
+          <div class="filter_btn" onclick="filterRooms('available')">Available</div>
+          <div class="filter_btn" onclick="filterRooms('occupied')">Occupied</div>
+          <div class="filter_btn" onclick="filterRooms('ICU')">ICU</div>
+          <div class="filter_btn" onclick="filterRooms('Deluxe')">Deluxe</div>
+          <div class="filter_btn" onclick="filterRooms('Executive')">Executive</div>
+          <div class="filter_btn" onclick="filterRooms('Standard')">Standard</div>
+        </div>
+
+        <div class="room_grid" id="roomGrid">
+          <!-- Rooms will be dynamically added here -->
+        </div>
+      </div>
+
+      <!-- Room Details Modal -->
+      <div id="roomDetailsModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal('roomDetailsModal')">&times;</span>
+          <h2 id="modalRoomNumber"></h2>
+          <p id="modalRoomType"></p>
+          <p id="modalRoomStatus"></p>
+          <p id="modalPatientDetails"></p>
+          <button id="bookRoomBtn" class="book_btn" onclick="bookRoom()">Book Room</button>
+        </div>
+      </div>
+
+      <!-- Booking Confirmation Modal -->
+      <div id="bookingConfirmationModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal('bookingConfirmationModal')">&times;</span>
+          <h2>Booking Confirmation</h2>
+          <p>Room <span id="confirmRoomNumber"></span> has been successfully booked.</p>
+          <button  class="book_btn" onclick="closeModal('bookingConfirmationModal')">Close</button>
+        </div>
+      </div>
+      
+      <!-- Appointment Confirmation Modal -->
+      <div id="appointmentConfirmationModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal('appointmentConfirmationModal')">&times;</span>
+          
+          <div class="confirmation-header">
+            <div class="confirmation-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="confirmation-title">Appointment Confirmed!</div>
+          </div>
+          
+          <div class="confirmation-details">
+            <div class="detail-item">
+              <div class="detail-label">Patient Name:</div>
+              <div class="detail-value" id="confirmName"></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Appointment ID:</div>
+              <div class="detail-value" id="confirmAppointmentId"></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Clinic:</div>
+              <div class="detail-value" id="confirmClinic"></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Doctor:</div>
+              <div class="detail-value" id="confirmDoctor"></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Date:</div>
+              <div class="detail-value" id="confirmDate"></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Email:</div>
+              <div class="detail-value" id="confirmEmail"></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Phone:</div>
+              <div class="detail-value" id="confirmPhone"></div>
+            </div>
+          </div>
+          
+          <p class="confirmation-message">
+            Your appointment has been successfully scheduled. You will receive a confirmation email shortly.
+            Please arrive 15 minutes before your appointment time.
+          </p>
+          
+          <button class="confirmation-btn" onclick="closeModal('appointmentConfirmationModal')">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+   <!-- Footer -->
+   <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>CareConnect</h3>
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 25px; line-height: 1.6;">
+          Providing exceptional healthcare with compassion and cutting-edge technology since 2005. Our commitment to patient-centered care makes us a leader in medical excellence.
+        </p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="Hospital.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="Departments.html"><i class="fas fa-chevron-right"></i> Departments</a></li>
+          <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="doctors.html"><i class="fas fa-chevron-right"></i> Doctors</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Diagnostics</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-text">123 Medical Drive, Health City, HC 12345</div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="contact-text">+1 (555) 123-4567<br>Emergency: +1 (555) 987-6543</div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">info@careconnecthospital.com<br>appointments@careconnect.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 CareConnect Hospital. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #13C5DD;"></i> for Exceptional Healthcare</p>
+    </div>
+  </footer>
+
+  </div> <!-- End of Parent Div -->
+
+  <script>
+    // Redirect to index.html if not logged in
+    document.addEventListener('DOMContentLoaded', function() {
+      const userData = localStorage.getItem('loggedInUser');
+      if (!userData) {
+        window.location.href = 'index.html';
+      } else {
+        checkLogin();
+      }
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('active');
+      
+      // Toggle hamburger icon
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      if (mobileMenu.classList.contains('active')) {
+        menuBtn.innerHTML = '<i class="fas fa-times"></i>';
+      } else {
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+    }
+    
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('.mobile-menu a, .mobile-menu .login-btn').forEach(item => {
+      item.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('active');
+        document.querySelector('.mobile-menu-btn').innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    // Read More Functionality
+    document.querySelectorAll(".read-more").forEach(button => {
+      button.addEventListener("click", function() {
+        let card = this.parentElement;
+        card.classList.toggle("expanded");
+        this.innerText = card.classList.contains("expanded") ? "Read Less" : "Read More";
+      });
+    });
+
+    // Room data initialization
+    let rooms = [];
+    for (let i = 1; i <= 20; i++) {
+      let status = Math.random() > 0.5 ? "available" : "occupied";
+      let type = ["ICU", "Deluxe", "Executive", "Standard"][Math.floor(Math.random() * 4)];
+      rooms.push({
+        number: i,
+        status,
+        type,
+        patient: status === "occupied" ? `Patient ${i}` : "",
+      });
+    }
+
+    // Function to render rooms
+    function renderRooms(filter = "all", searchQuery = "") {
+      const roomGrid = document.getElementById("roomGrid");
+      roomGrid.innerHTML = "";
+      rooms.forEach((room) => {
+        if (
+          (filter === "all" || room.status === filter || room.type === filter) &&
+          (searchQuery === "" || room.number.toString().includes(searchQuery))
+        ) {
+          const roomDiv = document.createElement("div");
+          roomDiv.classList.add("room_box", room.status);
+          roomDiv.innerHTML = `Room ${room.number}`;
+          
+          if (room.status === "occupied") {
+            roomDiv.innerHTML += `<div class="room_info">${room.patient}</div>`;
+          } else {
+            roomDiv.innerHTML += `<div class="book_btn" onclick="openRoomDetails(${room.number})">Book</div>`;
+          }
+
+          roomDiv.addEventListener("click", () => openRoomDetails(room.number));
+          roomGrid.appendChild(roomDiv);
+        }
+      });
+      updateCounts();
+    }
+
+    // Function to update room counts
+    function updateCounts() {
+      document.getElementById("totalRooms").textContent = rooms.length;
+      document.getElementById("availableRooms").textContent = rooms.filter(r => r.status === "available").length;
+      document.getElementById("occupiedRooms").textContent = rooms.filter(r => r.status === "occupied").length;
+    }
+
+    // Function to open room details modal
+    function openRoomDetails(roomNumber) {
+      const room = rooms.find(r => r.number === roomNumber);
+      document.getElementById("modalRoomNumber").textContent = `Room ${room.number}`;
+      document.getElementById("modalRoomType").textContent = `Type: ${room.type}`;
+      document.getElementById("modalRoomStatus").textContent = `Status: ${room.status}`;
+      document.getElementById("modalPatientDetails").textContent = room.status === "occupied" ? `Patient: ${room.patient}` : "Available for booking";
+      document.getElementById("roomDetailsModal").style.display = "flex";
+    }
+
+    // Function to book a room
+    function bookRoom() {
+      const roomNumber = parseInt(document.getElementById("modalRoomNumber").textContent.replace("Room ", ""));
+      const room = rooms.find(r => r.number === roomNumber);
+      if (room.status === "available") {
+        room.status = "occupied";
+        room.patient = `Patient ${room.number}`;
+        renderRooms();
+        closeModal("roomDetailsModal");
+        document.getElementById("confirmRoomNumber").textContent = room.number;
+        document.getElementById("bookingConfirmationModal").style.display = "flex";
+      }
+    }
+
+    // Function to close modal
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+    }
+
+    // Function to filter rooms
+    window.filterRooms = function (status) {
+      renderRooms(status);
+    };
+
+    // Function to search rooms
+    window.searchRooms = function () {
+      const searchQuery = document.getElementById("searchRoom").value;
+      renderRooms("all", searchQuery);
+    };
+
+    // Appointment form handling
+    document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const date = document.getElementById("date").value;
+      const clinic = document.getElementById("clinic");
+      const doctor = document.getElementById("doctor");
+      
+      const clinicText = clinic.options[clinic.selectedIndex].text;
+      const doctorText = doctor.options[doctor.selectedIndex].text;
+      
+      // Generate appointment ID
+      const appointmentId = "APT-" + Math.floor(100000 + Math.random() * 900000);
+      
+      // Set values in confirmation modal
+      document.getElementById("confirmName").textContent = name;
+      document.getElementById("confirmEmail").textContent = email;
+      document.getElementById("confirmPhone").textContent = phone;
+      document.getElementById("confirmDate").textContent = new Date(date).toLocaleDateString('en-US', {
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric'
+      });
+      document.getElementById("confirmClinic").textContent = clinicText;
+      document.getElementById("confirmDoctor").textContent = doctorText;
+      document.getElementById("confirmAppointmentId").textContent = appointmentId;
+      
+      // Show confirmation modal
+      document.getElementById("appointmentConfirmationModal").style.display = "flex";
+      
+      // Reset form
+      this.reset();
+    });
+
+    // Set today as min date for appointment
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById("date").setAttribute('min', today);
+    
+    // Set default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById("date").valueAsDate = tomorrow;
+
+    // Open login function
+    function openLogin() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+    
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      // For demo purposes, we'll just create a user object
+      const firstName = email.split('@')[0];
+      const user = {
+        firstName: firstName.charAt(0).toUpperCase() + firstName.slice(1),
+        fullName: firstName.charAt(0).toUpperCase() + firstName.slice(1) + " Doe",
+        email: email,
+        role: "Patient"
+      };
+      
+      // Store user data
+      localStorage.setItem('loggedInUser', JSON.stringify(user));
+      
+      // Update UI
+      checkLogin();
+      
+      // Close modal
+      closeLogin();
+      
+      // Show welcome message
+      showNotification(`Welcome back, ${user.firstName}!`);
+    });
+    
+    // Logout function
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'index.html';
+    }
+    
+    // Check login status and update UI
+    function checkLogin() {
+      const userData = JSON.parse(localStorage.getItem('loggedInUser'));
+      const userDisplay = document.getElementById('userDisplay');
+      const loginBtn = document.getElementById('loginBtn');
+      const mobileUserDisplay = document.getElementById('mobileUserDisplay');
+      const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+      const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+      
+      if (userData) {
+        // Update desktop display
+        userDisplay.style.display = 'flex';
+        loginBtn.style.display = 'none';
+        document.getElementById('userName').textContent = userData.fullName || userData.firstName;
+        document.getElementById('userAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+        
+        // Update mobile display
+        mobileUserDisplay.style.display = 'flex';
+        mobileLoginBtn.style.display = 'none';
+        mobileLogoutBtn.style.display = 'block';
+        document.getElementById('mobileUserName').textContent = userData.fullName || userData.firstName;
+        document.getElementById('mobileUserAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+      } else {
+        // Desktop: show login button, hide user display
+        userDisplay.style.display = 'none';
+        loginBtn.style.display = 'block';
+        
+        // Mobile: show login button, hide user display
+        mobileUserDisplay.style.display = 'none';
+        mobileLoginBtn.style.display = 'block';
+        mobileLogoutBtn.style.display = 'none';
+      }
+    }
+    
+    // Show notification
+    function showNotification(message) {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = message;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #13C5DD;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 3000;
+        animation: fadeInOut 3s forwards;
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove after animation
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+    
+    // Close modal if clicked outside
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('loginModal');
+      if (e.target === modal) {
+        closeLogin();
+      }
+    });
+    
+    // Close login modal
+    function closeLogin() {
+      document.getElementById('loginModal').classList.remove('active');
+    }
+
+    // Initial render
+    renderRooms();
+  </script>
+</body>
+</html>

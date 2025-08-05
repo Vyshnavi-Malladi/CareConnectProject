@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | City General Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        html {
+          scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* ============== ELEGANT NAVBAR ============== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(255, 255, 255, 0.98);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(29, 42, 77, 0.08);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(29, 42, 77, 0.05);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 40px;
+            box-shadow: 0 5px 20px rgba(19, 197, 221, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #1D2A4D;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: #13C5DD;
+            margin-right: 10px;
+            font-size: 26px;
+        }
+
+        .logo:hover {
+            color: #13C5DD;
+        }
+
+        /* Menu Links */
+        .navbar a {
+            text-decoration: none;
+            color: #1D2A4D;
+            padding: 12px 0;
+            margin: 0 15px;
+            position: relative;
+            transition: color 0.3s ease-in-out;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            font-size: 16px;
+        }
+
+        /* Elegant hover effect */
+        .navbar a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #13C5DD;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        .navbar a:hover {
+            color: #13C5DD;
+        }
+
+        /* Active link */
+        .navbar a.active {
+            color: #13C5DD;
+        }
+
+        .navbar a.active::after {
+            width: 100%;
+        }
+
+        /* Menu Items */
+        .menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .menu div {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        /* Login Button */
+        .login-btn {
+            padding: 10px 28px;
+            background: transparent;
+            border: 2px solid #13C5DD;
+            border-radius: 30px;
+            color: #13C5DD;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #13C5DD, #1D2A4D);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .login-btn:hover::before {
+            width: 100%;
+        }
+
+        .login-btn:hover {
+            color: white;
+            border-color: #1D2A4D;
+        }
+        
+        /* User Display */
+        .user-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 20px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: rgba(19, 197, 221, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-display:hover {
+            background: rgba(19, 197, 221, 0.2);
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #13C5DD, #1d5c9e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1D2A4D;
+            white-space: nowrap;
+        }
+        
+        .user-role {
+            font-size: 12px;
+            color: #13C5DD;
+            font-weight: 500;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            padding: 10px 0;
+            margin-top: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .user-display:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1D2A4D;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background: #f0f7ff;
+            color: #13C5DD;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.05);
+            margin: 5px 0;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #1D2A4D;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Page Title - Updated with new colors */
+        .page-title {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(to right, #e6f9fc, #d2f4f8);
+        }
+
+        .page-title h2 {
+            font-size: 2.5rem;
+            color: #1D2A4D;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .page-title p {
+            font-size: 1.1rem;
+            color: #2d466c;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Get in Touch Section - Updated with new colors */
+        .contact-section {
+            padding: 60px 0;
+            background: #f0fbfd;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        /* FIXED: Added 'contact-page-' prefix to avoid collisions */
+        .contact-page-info {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(29, 42, 77, 0.1);
+            border-top: 4px solid #13C5DD;
+        }
+
+        .contact-page-info h3 {
+            font-size: 1.8rem;
+            color: #1D2A4D;
+            margin-bottom: 25px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-page-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-page-item {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+            transition: transform 0.3s;
+        }
+
+        .contact-page-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-page-icon {
+            background: #e6f9fc;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #13C5DD;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .contact-page-item:hover .contact-page-icon {
+            background: #13C5DD;
+            color: white;
+        }
+
+        .contact-page-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #1D2A4D;
+        }
+
+        .contact-page-text p, .contact-page-text a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-page-text a:hover {
+            color: #13C5DD;
+        }
+
+        .contact-page-hours h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #1D2A4D;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6f9fc;
+        }
+
+        .contact-page-hours ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .contact-page-hours li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e6f9fc;
+        }
+
+        .contact-page-hours li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-page-form {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(29, 42, 77, 0.1);
+            border-top: 4px solid #1D2A4D;
+        }
+
+        .contact-page-form h3 {
+            font-size: 1.8rem;
+            color: #1D2A4D;
+            margin-bottom: 25px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-page-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-page-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1D2A4D;
+        }
+
+        .contact-page-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f9fbfd;
+        }
+
+        .contact-page-control:focus {
+            outline: none;
+            border-color: #13C5DD;
+            box-shadow: 0 0 0 3px rgba(19, 197, 221, 0.2);
+        }
+
+        textarea.contact-page-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-page-btn {
+            background: linear-gradient(to right, #1D2A4D, #2a3d6e);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-page-btn:hover {
+            background: linear-gradient(to right, #13C5DD, #0db0c6);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(19, 197, 221, 0.3);
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Map Section - Updated with new colors */
+        .map-section {
+            padding: 0 0 60px;
+            background: #f0fbfd;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(29, 42, 77, 0.2);
+            border: 1px solid #e6f9fc;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ============== FOOTER ============== */
+        .footer {
+            background: #0A1529;
+            color: #FFFFFF;
+            padding: 80px 0 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/always-grey.png');
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .footer-column h3 {
+            font-size: 22px;
+            color: #13C5DD;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 45px;
+            height: 3px;
+            background: #13C5DD;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .footer-links a:hover {
+            color: #13C5DD;
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            font-size: 13px;
+            color: #13C5DD;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .footer-contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(19, 197, 221, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #13C5DD;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #13C5DD;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .nav li {
+                margin: 10px;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+            }
+        }
+
+        /* New decorative elements */
+        .decoration {
+            position: absolute;
+            z-index: -1;
+        }
+
+        .circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(19, 197, 221, 0.1);
+            position: absolute;
+            top: 120px;
+            right: 50px;
+        }
+
+        /* ================ MEDIA QUERIES ================ */
+
+/* 1024px (small laptops, iPad Pro landscape) */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    .container {
+        max-width: 980px;
+        padding: 15px;
+    }
+    .footer-content {
+        gap: 25px;
+        padding: 0 10px;
+    }
+    .map-container {
+        height: 320px;
+    }
+}
+
+/* 768px (tablets) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        padding: 10px 12px;
+    }
+    .menu {
+        display: none;
+    }
+    .mobile-menu-btn {
+        display: block;
+    }
+    .container {
+        padding: 8px;
+        margin-top: 55px;
+    }
+    .page-title {
+        padding: 25px 0 18px 0;
+    }
+    .page-title h2 {
+        font-size: 2rem;
+    }
+    .contact-container {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .contact-page-info, .contact-page-form {
+        min-width: 0;
+        width: 100%;
+        padding: 20px 12px;
+    }
+    .map-container {
+        height: 240px;
+    }
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+    .footer-column {
+        margin-bottom: 15px;
+    }
+    .footer-bottom {
+        font-size: 13px;
+        padding-top: 15px;
+    }
+    .circle { display: none; }
+}
+
+/* 523px (phablets, large mobiles) */
+@media (max-width: 523px) {
+    .navbar {
+        flex-direction: row;
+        padding: 8px 5px;
+    }
+    .logo {
+        font-size: 20px;
+        gap: 2px;
+    }
+    .logo i {
+        font-size: 22px;
+        margin-right: 5px;
+    }
+    .login-btn {
+        font-size: 12px;
+        padding: 7px 14px;
+    }
+    .container {
+        width: 98%;
+        max-width: 100vw;
+        padding: 3px 3vw;
+    }
+    .page-title h2 {
+        font-size: 1.25rem;
+    }
+    .page-title p {
+        font-size: 1rem;
+    }
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0 6px;
+    }
+    .footer-column h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+    }
+}
+
+/* 425px (larger mobile phones) */
+@media (max-width: 425px) {
+    .navbar {
+        flex-direction: row;
+        padding: 3px 2vw;
+    }
+    .logo {
+        font-size: 17px;
+    }
+    .login-btn {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+    .page-title {
+        padding: 13px 0;
+    }
+    .page-title h2 {
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+    .contact-section {
+        padding: 20px 1vw;
+    }
+    .contact-page-info, .contact-page-form {
+        padding: 8px 3vw;
+        font-size: .95em;
+    }
+    .map-section {
+        padding-bottom: 20px;
+    }
+    .map-container {
+        height: 170px;
+    }
+}
+
+/* 375px (iPhones, small Androids) */
+@media (max-width: 375px) {
+    .navbar {
+        flex-direction: row;
+        padding: 1px 3px;
+    }
+    .logo {
+        font-size: 15px;
+    }
+    .logo i {
+        font-size: 16px;
+        margin-right: 3px;
+    }
+    .login-btn {
+        font-size: 10px;
+        padding: 3px 7px;
+        border-width: 1.2px;
+    }
+    .container {
+        max-width: 98vw;
+        padding: 0 1vw;
+        margin-top: 32px;
+    }
+    .page-title h2 {
+        font-size: 1em;
+    }
+    .footer-bottom {
+        font-size: 10.5px;
+        padding-top: 10px;
+    }
+    .footer-column h3 {
+        font-size: .97rem;
+    }
+}
+
+/* 320px (smallest phones) */
+@media (max-width: 320px) {
+    .navbar {
+        flex-direction: row;
+        padding: 1px 1px;
+    }
+    .logo {
+        font-size: 13px;
+    }
+    .logo i {
+        font-size: 13px;
+        margin-right: 2px;
+    }
+    .login-btn {
+        font-size: 8.6px;
+        padding: 1px 4px;
+        border-width: 1px;
+    }
+    .container {
+        padding: 1px 0.5vw;
+        margin-top: 23px;
+    }
+    .page-title h2 {
+        font-size: .78em;
+    }
+    .contact-page-info, .contact-page-form {
+        padding: 3px 2vw;
+        font-size: .85em;
+    }
+    .footer-column h3 {
+        font-size: .82rem;
+    }
+    .footer-bottom {
+        font-size: 8.5px;
+        padding-top: 5px;
+    }
+    .map-container {
+        height: 80px;
+    }
+}
+
+/* Improve some default inputs for small screens */
+@media (max-width: 523px) {
+    .contact-page-control {
+        font-size: .92em;
+        padding: 7px 8px;
+    }
+    .contact-page-btn {
+        font-size: .99em;
+        padding: 10px 12px;
+    }
+    .contact-page-group label {
+        font-size: .96em;
+        margin-bottom: 3px;
+    }
+    .contact-page-hours h4,
+    .contact-page-info h3,
+    .contact-page-form h3
+    {
+        font-size: 1em;
+        margin-bottom: 7px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects for touch devices if wanted – optional */
+    .navbar a:hover::after,
+    .navbar a.active::after { width: 0; }
+    .navbar a:hover { color: #13C5DD; }
+}
+    </style>
+</head>
+<body>
+    <!-- Decorative elements -->
+    <div class="circle"></div>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo"><i class="fas fa-heartbeat"></i>CareConnect</div>
+        <div class="menu">
+            <div><a href="Hospital.html">Home</a></div>
+            <div><a href="about.html">About Us</a></div>
+            <div><a href="Departments.html">Departments</a></div>
+            <div><a href="services.html">Services</a></div>
+            <div><a href="doctors.html">Doctors</a></div>
+            <div><a href="contact.html" class="active">Contact</a></div> 
+        </div>
+        <div id="userDisplay" class="user-display" style="display: none;">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name" id="userName">Username</div>
+                <div class="user-role">Patient</div>
+            </div>
+            <div class="user-dropdown">
+                <a href="#" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                <a href="#" class="dropdown-item"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="#" class="dropdown-item"><i class="fas fa-file-medical"></i> Medical Records</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+        <button id="loginBtn" class="login-btn" onclick="openLogin()">Patient Portal</button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+  
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p>We're here to help and answer any questions you might have. Our team looks forward to hearing from you.</p>
+        </div>
+    </section>
+
+    <!-- Get in Touch Section -->
+    <section class="contact-section">
+        <div class="container contact-container">
+            <div class="contact-page-info">
+                <h3>Get in Touch</h3>
+                
+                <div class="contact-page-details">
+                    <div class="contact-page-item">
+                        <div class="contact-page-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-page-text">
+                            <h4>Our Location</h4>
+                            <p>123 Medical Center Drive<br>Healthville, HV 54321</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-page-item">
+                        <div class="contact-page-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-page-text">
+                            <h4>Phone Numbers</h4>
+                            <p>Main: (555) 123-4567<br>Emergency: (555) 987-6543</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-page-item">
+                        <div class="contact-page-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-page-text">
+                            <h4>Email Address</h4>
+                            <p><a href="mailto:info@careconnecthospital.com">info@careconnecthospital.com</a><br>
+                            <a href="mailto:support@careconnecthospital.com">support@careconnecthospital.com</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-page-hours">
+                    <h4>Opening Hours</h4>
+                    <ul>
+                        <li><span>Monday - Friday:</span> <span>8:00 AM - 8:00 PM</span></li>
+                        <li><span>Saturday:</span> <span>9:00 AM - 5:00 PM</span></li>
+                        <li><span>Sunday:</span> <span>10:00 AM - 4:00 PM</span></li>
+                        <li><span>Emergency:</span> <span>24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="contact-page-form">
+                <h3>Send Us a Message</h3>
+                <form id="contact-form">
+                    <div class="contact-page-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" class="contact-page-control" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="contact-page-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="contact-page-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="contact-page-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="contact-page-control" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="contact-page-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" class="contact-page-control" placeholder="What is this regarding?" required>
+                    </div>
+                    
+                    <div class="contact-page-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" class="contact-page-control" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" id="submit-btn" class="contact-page-btn">
+                        <span id="btn-text">Send Message</span>
+                        <i id="btn-icon" class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.2684724064216!2d82.2224036148773!3d16.989064788343742!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a382a1e7e4c3e03%3A0x4449cb56de2b5d97!2sKakinada%2C%20Andhra%20Pradesh%2C%20India!5e0!3m2!1sen!2sin!4v1691050991703!5m2!1sen!2sin" 
+                width="600" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+                          </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>CareConnect</h3>
+                <p style="color: rgba(255,255,255,0.7); margin-bottom: 25px; line-height: 1.6;">
+                    Providing exceptional healthcare with compassion and cutting-edge technology since 2005. Our commitment to patient-centered care makes us a leader in medical excellence.
+                </p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="Hospital.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="Departments.html"><i class="fas fa-chevron-right"></i> Departments</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="doctors.html"><i class="fas fa-chevron-right"></i> Doctors</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Diagnostics</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <div class="footer-contact-info">
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="footer-contact-text">123 Medical Drive, Health City, HC 12345</div>
+                    </div>
+                    
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="footer-contact-text">+1 (555) 123-4567<br>Emergency: +1 (555) 987-6543</div>
+                    </div>
+                    
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="footer-contact-text">info@careconnecthospital.com<br>appointments@careconnect.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 CareConnect Hospital. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #13C5DD;"></i> for Exceptional Healthcare</p>
+        </div>
+    </footer>
+    <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init("UxvrkcFuzclcHcql7"); // Replace with your actual EmailJS user ID
+        })();
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Redirect to index.html if not logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('loggedInUser');
+            if (!userData) {
+                window.location.href = 'index.html';
+            } else {
+                checkLogin();
+            }
+        });
+
+        // Form submission handling with EmailJS
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.textContent = 'Sending';
+            btnIcon.className = '';
+            btnIcon.innerHTML = '<div class="spinner"></div>';
+            
+            // Prepare email parameters
+            const templateParams = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value || 'Not provided',
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Send email using EmailJS
+            emailjs.send('service_xmnbs3q', 'template_uihxqfk', templateParams) // Replace with your IDs
+                .then(function(response) {
+                    // Show success message
+                    Swal.fire({
+                        title: 'Message Sent!',
+                        text: 'Thank you for contacting us. We will get back to you soon.',
+                        icon: 'success',
+                        confirmButtonColor: '#13C5DD',
+                        confirmButtonText: 'OK'
+                    });
+                    
+                    // Reset form
+                    contactForm.reset();
+                }, function(error) {
+                    // Show error message
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'Failed to send message. Please try again later.',
+                        icon: 'error',
+                        confirmButtonColor: '#13C5DD',
+                        confirmButtonText: 'OK'
+                    });
+                    console.error('EmailJS error:', error);
+                })
+                .finally(function() {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Send Message';
+                    btnIcon.className = 'fas fa-paper-plane';
+                });
+        });
+
+        // Mobile menu toggle function
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Patient portal login function
+        function openLogin() {
+            Swal.fire({
+                title: 'Patient Portal Login',
+                html: `
+                    <div style="text-align:left;">
+                        <div class="contact-page-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" class="contact-page-control" placeholder="Enter your username">
+                        </div>
+                        <div class="contact-page-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="contact-page-control" placeholder="Enter your password">
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Login',
+                confirmButtonColor: '#13C5DD',
+                preConfirm: () => {
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    
+                    if (!username || !password) {
+                        Swal.showValidationMessage('Please enter both username and password');
+                    }
+                    
+                    return { username, password };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const username = document.getElementById('username').value;
+                    const user = {
+                        firstName: username.charAt(0).toUpperCase() + username.slice(1),
+                        fullName: username.charAt(0).toUpperCase() + username.slice(1) + " Doe",
+                        email: username + "@example.com",
+                        role: "Patient"
+                    };
+                    localStorage.setItem('loggedInUser', JSON.stringify(user));
+                    checkLogin();
+                    Swal.fire({
+                        title: 'Login Successful!',
+                        text: 'Redirecting to your dashboard...',
+                        icon: 'success',
+                        timer: 2000,
+                        timerProgressBar: true,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.reload();
+                    });
+                }
+            });
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = 'index.html';
+        }
+
+        // Check login status and update UI
+        function checkLogin() {
+            const userData = JSON.parse(localStorage.getItem('loggedInUser'));
+            const userDisplay = document.getElementById('userDisplay');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (userData) {
+                userDisplay.style.display = 'flex';
+                loginBtn.style.display = 'none';
+                document.getElementById('userName').textContent = userData.fullName || userData.firstName;
+                document.getElementById('userAvatar').textContent = userData.firstName.charAt(0).toUpperCase();
+            } else {
+                userDisplay.style.display = 'none';
+                loginBtn.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
